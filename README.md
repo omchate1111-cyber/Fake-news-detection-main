@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # HealthAI — complete student portfolio project
 
 A consolidated version of the existing HealthAI application (Phases 1–12).
@@ -182,3 +183,7 @@ Resume example after your local tests pass: "Built a Spring Boot/MySQL healthcar
 - start-healthai.ps1: Windows launcher
 
 **Scope:** educational software, not a clinically validated device or production healthcare system. Requires independent security, clinical, privacy, regulatory, accessibility and operational review before any real patient use. No external booking, emergency delivery, commercial wearable account synchronization or public cloud hosting has been configured.
+=======
+
+	AI-Powered Healthcare Management System using Spring Boot, Java and MySQL
+>>>>>>> 45298586050b80b5561aa189bcfb587ec3c92b2e
