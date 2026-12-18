@@ -1,0 +1,19 @@
+# Never commit credentials, database backups, downloaded maps, or patient data
+.env
+.env.*
+!.env.example
+*.local.properties
+*.log
+*.dump
+*.sql.bak
+*.sql.gz
+*.osm.gz
+*.osm.pbf
+data/
+target/
+.mvn/wrapper/maven-wrapper.jar
+__pycache__/
+node_modules/
+.vscode/
+.idea/
+*.iml

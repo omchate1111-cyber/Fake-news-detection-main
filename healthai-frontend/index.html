@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthAI — Patient Portal</title>
+  <!-- Outfit for display/headings, Plus Jakarta Sans for UI/body text -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sos.css">
+  <link rel="stylesheet" href="final.css">
+</head>
+<body>
+  <div class="app-root">
+    
+    <!-- DESKTOP SIDEBAR NAVIGATION -->
+    <nav class="desktop-sidebar">
+      <div class="brand-section">
+        <div class="logo-container">
+          <svg class="logo-icon" width="28" height="28" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#brandGrad)"></rect>
+            <path d="M12 7V17M7 12H17" stroke="white" stroke-width="3" stroke-linecap="round"></path>
+            <defs>
+              <lineargradient id="brandGrad" x1="2" y1="2" x2="22" y2="22" gradientunits="userSpaceOnUse">
+                <stop stop-color="#2563EB"></stop>
+                <stop offset="1" stop-color="#0D9488"></stop>
+              </lineargradient>
+            </defs>
+          </svg>
+          <span class="logo-text">Health<span>AI</span></span>
+        </div>
+        <p class="brand-tagline">Personal healthcare management</p>
+      </div>
+
+      <div class="sidebar-nav-list">
+        <div class="tab-btn active" data-tab="screen-dashboard">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          <span>Home Dashboard</span>
+        </div>
+        <div class="tab-btn" data-tab="screen-medical-records">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          <span>Medical Records</span>
+        </div>
+        <div class="tab-btn" data-tab="screen-medicine-reminder">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <span>Pill Reminders</span>
+        </div>
+        <div class="tab-btn" data-tab="screen-user-profile">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          <span>User Profile</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-avatar">–</div>
+        <div class="sidebar-user-info">
+          <h4 class="user-name">Signed out</h4>
+          <p class="user-email"></p>
+        </div>
+      </div>
+    </nav>
+
+    <div class="screen-viewport" id="screen-portal">
+              
+              <!-- SCREEN 1: SPLASH SCREEN -->
+              <div class="mobile-screen active" id="screen-splash">
+                <div class="brand-gradient-bg animate-gradient"></div>
+                <div class="splash-content">
+                  <div class="splash-logo-cluster pulse">
+                    <div class="splash-logo-badge">
+                      <svg width="40" height="40" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20M2 12h20M12 2v10m0 0H2m10 0l4-4M12 12l4 4"></path>
+                      </svg>
+                    </div>
+                    <h1>HealthAI</h1>
+                    <p>Clinical Intelligence Engine</p>
+                  </div>
+                  <div class="splash-loading-line">
+                    <div class="loading-progress"></div>
+                  </div>
+                  <span class="secure-footer-tag">Secure sign-in • Development build</span>
+                </div>
+              </div>
+
+              <!-- SCREEN 2: ONBOARDING -->
+              <div class="mobile-screen" id="screen-onboarding">
+                <div class="brand-gradient-bg animate-gradient"></div>
+                <div class="screen-layout scrollable onboarding-layout">
+                  <div class="onboarding-card-wrapper">
+                    
+                    <!-- Onboarding slide 1 (Continuous AI Checkups) -->
+                    <div class="onboarding-slide active" id="slide-1">
+                      <div class="slide-illustration">
+                        <div class="ill-circle glow-blue">
+                          <!-- Heartbeat Pulse Morphing Illustration SVG -->
+                          <svg width="80" height="80" viewbox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="45" stroke="rgba(37,99,235,0.15)" stroke-width="2"></circle>
+                            <circle cx="50" cy="50" r="35" stroke="rgba(37,99,235,0.3)" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+                            <path d="M15 50h12l5-15 8 35 7-25 5 10 3-5h30" stroke="var(--primary-color)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="live-pulse-path"></path>
+                            <circle cx="40" cy="35" r="4" fill="#10B981"></circle>
+                            <circle cx="48" cy="70" r="3" fill="#2563EB"></circle>
+                          </svg>
+                        </div>
+                      </div>
+                      <h2>Personal health information</h2>
+                      <p>Manage medical documents, medicine schedules and health information in one place.</p>
+                    </div>
+                    
+                    <!-- Onboarding slide 2 (Instant Hospital Reservations) -->
+                    <div class="onboarding-slide" id="slide-2">
+                      <div class="slide-illustration">
+                        <div class="ill-circle glow-teal">
+                          <!-- Network nodes hospital locator SVG -->
+                          <svg width="80" height="80" viewbox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(13,148,136,0.15)" stroke-width="2"></circle>
+                            <path d="M42 35h16v30H42zM50 25v10M50 65v10M32 50h10M58 50h10" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round"></path>
+                            <circle cx="50" cy="25" r="5" fill="#10B981"></circle>
+                            <circle cx="50" cy="75" r="5" fill="#2563EB"></circle>
+                            <circle cx="32" cy="50" r="5" fill="#0D9488"></circle>
+                            <circle cx="68" cy="50" r="5" fill="#10B981"></circle>
+                          </svg>
+                        </div>
+                      </div>
+                      <h2>Find care and manage appointments</h2>
+                      <p>Discover healthcare facilities when configured. Real bookings require participating providers.</p>
+                    </div>
+                  </div>
+
+                  <div class="onboarding-action-footer">
+                    <div class="onboarding-dots">
+                      <span class="dot active" data-slide="1"></span>
+                      <span class="dot" data-slide="2"></span>
+                    </div>
+                    <button class="btn-primary w-full" id="onboarding-next-btn">Continue</button>
+                    <span class="footer-privacy-text">Your account uses authenticated access</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCREEN 3: SECURE LOGIN -->
+              <div class="mobile-screen" id="screen-login">
+                <div class="screen-layout scrollable login-page-layout">
+                  <div class="login-header-group">
+                    <div class="secure-icon-wrapper">
+                      <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                    </div>
+                    <h2>Secure Medical Access</h2>
+                    <p>Unlock your clinical ledger and connect device sensors.</p>
+                  </div>
+
+                  <form class="form-container" id="login-form">
+                    <div class="input-field-group">
+                      <label for="login-email">Medical Identification (Email)</label>
+                      <input type="email" id="login-email" placeholder="omkar@healthcare.org" class="form-input" autocomplete="email" required="">
+                    </div>
+                    
+                    <div class="input-field-group">
+                      <div class="label-row">
+                        <label for="login-pass">Secure Passcode</label>
+                        </div>
+                      <input type="password" id="login-pass" class="form-input" autocomplete="current-password" required="">
+                    </div>
+
+                    <button class="btn-primary w-full" id="login-submit-btn" style="margin-top: 16px;" type="submit">Sign In Securely</button>
+                  <p class="integration-status" id="login-status" role="status" aria-live="polite"></p><button type="button" class="btn-secondary" id="show-register">Create an account</button></form>
+
+                  <!-- Biometric Login Segment -->
+                  <form class="premium-card integration-form" id="register-form" hidden=""><h3>Create your account</h3><div class="input-field-group"><label for="register-name">Full name</label><input id="register-name" type="text" class="form-input" required maxlength="120" autocomplete="name"></div><div class="input-field-group"><label for="register-email">Email</label><input id="register-email" type="email" class="form-input" required autocomplete="email"></div><div class="input-field-group"><label for="register-phone">Phone</label><input id="register-phone" type="tel" class="form-input" required maxlength="30" autocomplete="tel"></div><div class="input-field-group"><label for="register-password">Password</label><input id="register-password" type="password" class="form-input" required minlength="8" maxlength="72" autocomplete="new-password"></div><button type="button" class="btn-secondary" id="back-login">Back to sign in</button><button class="btn-primary w-full" type="submit">Register</button><p class="integration-status" id="register-status" role="status" aria-live="polite"></p></form></div>
+              </div>
+
+              <!-- SCREEN 4: HOME DASHBOARD HUB -->
+              <div class="mobile-screen" id="screen-dashboard">
+                <!-- Navigation Header -->
+                <header class="app-header-container">
+                  <div class="nav-drawer-trigger">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                  </div>
+                  <div class="nav-center-title">
+                    <span class="user-loc">Home Triage</span>
+                  </div>
+                  <div class="nav-action-buttons">
+                    <div class="dashboard-user-avatar" id="dash-to-profile" role="button" tabindex="0">
+    <span id="dashboard-user-initials">—</span>
+</div>
+                  </div>
+                </header>
+
+                <div class="screen-layout scrollable dashboard-body">
+                  
+<!-- DYNAMIC DASHBOARD WELCOME -->
+<div class="dashboard-welcome-section">
+    <div>
+        <p class="welcome-subtitle">Welcome back,</p>
+        <h2 id="dashboard-user-name">Loading…</h2>
+        <p class="welcome-description">
+            Here's your personal health overview.
+        </p>
+    </div>
+<p class="integration-status" id="dashboard-status" role="status" aria-live="polite"></p><button type="button" class="btn-secondary" id="dashboard-refresh">Refresh</button></div>
+
+<!-- DASHBOARD SUMMARY CARDS -->
+<div class="dashboard-summary-grid">
+
+    <div class="premium-card dashboard-summary-card">
+        <span class="summary-label">Appointments</span>
+        <h3 id="dashboard-appointments-count">—</h3>
+        <p>Scheduled appointments</p>
+    </div>
+
+    <div class="premium-card dashboard-summary-card">
+        <span class="summary-label">Medical Records</span>
+        <h3 id="dashboard-records-count">—</h3>
+        <p>Stored health records</p>
+    </div>
+
+    <div class="premium-card dashboard-summary-card">
+        <span class="summary-label">Medicine Reminders</span>
+        <h3 id="dashboard-reminders-count">—</h3>
+        <p>Active reminders</p>
+    </div>
+
+</div>
+<!-- END DYNAMIC DASHBOARD WELCOME -->
+
+                  <div class="dashboard-hero-row">
+                    <!-- AI SCORE GLANCE CARD (Double border glassmorphism, glowing indicator) -->
+                    <div class="premium-card ai-glance-gradient-card"><div class="glance-top"><span class="glance-badge">Health overview</span><span class="glance-status">Not assessed</span></div><h3>No clinical risk score calculated</h3><p>HealthAI does not infer medical status without validated clinical assessment.</p></div>
+
+                    <!-- EMERGENCY SOS SHORTCUT -->
+                    <div class="sos-banner-shortcut" id="btn-sos-shortcut">
+                      <div class="sos-icon-flash">SOS</div>
+                      <div class="sos-details-label">
+                        <h4>Activate Emergency Alert</h4>
+                        <p>Emergency contact and call options — no automatic dispatch</p>
+                      </div>
+                      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"></path></svg>
+                    </div>
+                  </div>
+
+                  <!-- CONNECT HEALTH DEVICE CONTROL CARD -->
+                  <div class="wearable-control-card premium-card glass" id="wearable-control-card">
+                    <!-- Disconnected State (Default) -->
+                    <div class="wearable-card-disconnected" id="wearable-card-disconnected">
+                      <div class="wearable-card-header">
+                        <div class="wearable-card-title-group">
+                          <span class="wearable-tag">Clinical Link</span>
+                          <h4>Connect Health Device</h4>
+                        </div>
+                        <div class="bluetooth-indicator-pulse">
+                          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"></path></svg>
+                        </div>
+                      </div>
+                      <p class="wearable-card-desc">Register device details or enter measurements manually. Live connection is not configured.</p>
+                      <button class="btn-primary connect-device-trigger-btn" id="connect-device-btn">Manage measurements</button>
+                    </div>
+
+                    <!-- Connected State (Hidden by default) -->
+                    </div>
+
+                  <!-- ADVANCED LIVE VITALS SECTION (Funded startup card layout) -->
+                  <div class="dashboard-section-header">
+                    <h3>Health measurements</h3>
+                  </div>
+
+                  <div id="wearable-analytics-viewport">
+                    <!-- Disconnected Empty State -->
+                    <div class="wearable-empty-state premium-card glass" id="wearable-empty-state">
+                      <div class="empty-illustration">
+                        <svg class="empty-svg" viewbox="0 0 160 120" fill="none">
+                          <!-- Watch Body -->
+                          <rect x="25" y="45" width="34" height="42" rx="10" fill="rgba(37,99,235,0.06)" stroke="var(--primary-color)" stroke-width="2.5" class="floating-watch"></rect>
+                          <rect x="31" y="51" width="22" height="30" rx="4" fill="none" stroke="rgba(37,99,235,0.2)" stroke-width="1" class="floating-watch"></rect>
+                          <!-- Watch Band -->
+                          <path d="M42 20v25M42 87v20M35 20h14M35 107h14" stroke="var(--text-muted)" stroke-width="6" stroke-linecap="round" class="floating-watch"></path>
+                          
+                          <!-- Ring (Oura-inspired perspective ellipse) -->
+                          <g class="floating-ring">
+                            <ellipse cx="110" cy="70" rx="24" ry="14" fill="none" stroke="url(#emptyRingGrad)" stroke-width="4.5"></ellipse>
+                            <ellipse cx="110" cy="70" rx="18" ry="9" fill="none" stroke="rgba(13,148,136,0.2)" stroke-width="1.5"></ellipse>
+                            <circle cx="100" cy="72" r="3" fill="#0D9488" class="pulse-empty-sensor"></circle>
+                            <circle cx="120" cy="68" r="3" fill="#0D9488" class="pulse-empty-sensor"></circle>
+                          </g>
+
+                          <!-- Dotted connection waves -->
+                          <path d="M70 55a15 15 0 0 1 20 0M65 65a25 25 0 0 1 30 0" stroke="var(--text-muted)" stroke-dasharray="2 3" stroke-linecap="round" stroke-width="1.5" class="pulse-waves"></path>
+                          
+                          <defs>
+                            <lineargradient id="emptyRingGrad" x1="86" y1="56" x2="134" y2="84">
+                              <stop offset="0%" stop-color="#0D9488"></stop>
+                              <stop offset="100%" stop-color="#10B981"></stop>
+                            </lineargradient>
+                          </defs>
+                        </svg>
+                      </div>
+                      <h4>No live device connected</h4>
+                      <p>Manual or imported measurements are not live readings.</p>
+                      <button class="btn-secondary connect-device-trigger-btn">Manage measurements</button>
+                    </div>
+
+                    <!-- Connected Vitals Grid (Dynamic) -->
+                    </div>
+
+                  <!-- STARTUP GRADE GRID WIDGETS -->
+                  <div class="dashboard-section-header">
+                    <h3>Emergency &amp; Care Services</h3>
+                  </div>
+                  
+                  <div class="service-toggles-grid">
+                    <div class="care-widget-card" id="btn-care-symptoms">
+                      <div class="card-glow blue-glow"></div>
+                      <div class="widget-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                      </div>
+                      <h4>Symptom Check</h4>
+                      <p>Informational guidance</p>
+                    </div>
+
+                    <div class="care-widget-card" id="btn-care-hospitals">
+                      <div class="card-glow green-glow"></div>
+                      <div class="widget-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                      </div>
+                      <h4>Find Hospitals</h4>
+                      <p>Live directory if configured</p>
+                    </div>
+
+                    <div class="care-widget-card" id="btn-care-records">
+                      <div class="widget-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                      </div>
+                      <h4>Med Records</h4>
+                      <p>Labs &amp; PDF files</p>
+                    </div>
+
+                    <div class="care-widget-card" id="btn-care-reminders">
+                      <div class="widget-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                      </div>
+                      <h4>Pill Reminder</h4>
+                      <p>Schedules &amp; logs</p>
+                    </div>
+                  </div>
+                <section class="premium-card integration-form"><h3>Upcoming appointments</h3><div id="dashboard-upcoming"></div><button type="button" class="btn-secondary" id="open-appointments">View appointments</button></section><section class="premium-card integration-form"><h3>Notifications</h3><div id="dashboard-notifications"></div><button type="button" class="btn-secondary" id="read-all-notifications">Mark all read</button><button type="button" class="btn-secondary" id="desktop-reminders-toggle">Enable desktop reminders</button><p class="integration-note" id="desktop-reminder-status" role="status" aria-live="polite">In-app reminders are saved by the backend. Optional desktop alerts work while this page stays open and signed in.</p></section><section class="premium-card integration-form"><h3>Recent medical records</h3><div id="dashboard-recent-records"></div></section><section id="measurements-panel" class="premium-card integration-form" hidden><h3>Device and health measurements</h3><p>Read heart rate from a compatible Bluetooth Low Energy device, or record measurements manually. Not a diagnostic or emergency monitor.</p><section class="premium-card integration-form ble-panel"><h3>Bluetooth heart-rate device</h3><p>Requires a browser with Web Bluetooth, a secure origin, Bluetooth enabled, and a sensor exposing the standard Heart Rate service. Unsupported watches can use manual entry.</p><div class="ble-reading"><span id="ble-value">—</span><span>bpm</span></div><p id="ble-device-name">No device connected</p><p class="integration-status" id="ble-status" role="status" aria-live="polite"></p><div class="integration-actions"><button type="button" class="btn-primary" id="ble-connect">Connect device</button><button type="button" class="btn-secondary" id="ble-disconnect" disabled>Disconnect</button><button type="button" class="btn-secondary" id="ble-save" disabled>Save current reading</button></div><p class="integration-note">Readings are not saved automatically. Browser-reported measurements are not independently verified.</p></section><form class="premium-card integration-form" id="device-form"><h3>Register device metadata</h3><div class="input-field-group"><label for="device-name">Device name</label><input id="device-name" type="text" class="form-input" required maxlength="100"></div><div class="input-field-group"><label for="device-provider">Provider</label><input id="device-provider" type="text" class="form-input" required maxlength="100"></div><button class="btn-primary w-full" type="submit">Register device</button><p class="integration-status" id="device-status" role="status" aria-live="polite"></p></form><div id="device-list"></div><form class="premium-card integration-form" id="metric-form"><h3>Add manual measurement</h3><div class="input-field-group"><label for="metric-type">Measurement</label><select id="metric-type" class="form-input"><option value="HEART_RATE">Heart rate (bpm)</option><option value="STEPS">Steps</option><option value="SLEEP">Sleep (minutes)</option><option value="SPO2">Oxygen saturation (%)</option><option value="ACTIVITY">Activity (minutes)</option></select></div><div class="input-field-group"><label for="metric-value">Measured value</label><input id="metric-value" type="number" class="form-input" required min="0" step="any"></div><div class="input-field-group"><label for="metric-time">Local measurement time</label><input id="metric-time" type="datetime-local" class="form-input" required></div><button class="btn-primary w-full" type="submit">Save manual entry</button><p class="integration-status" id="metric-status" role="status" aria-live="polite"></p></form><h3>Health analytics</h3><div class="analytics-controls"><div class="input-field-group"><label for="analytics-range">Date range</label><select id="analytics-range" class="form-input"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div><div class="input-field-group"><label for="analytics-metric">Chart metric</label><select id="analytics-metric" class="form-input"><option value="HEART_RATE">Heart rate</option><option value="STEPS">Steps</option><option value="SLEEP">Sleep</option><option value="SPO2">Oxygen saturation</option><option value="ACTIVITY">Activity</option></select></div></div><div class="analytics-chart"><canvas id="analytics-canvas" width="600" height="210" role="img" aria-label="Trend of your saved measurements"></canvas><p id="analytics-metric-summary" class="integration-note">No saved measurements.</p></div><h3>Medicine history</h3><p id="analytics-summary">—</p><div id="analytics-doses" class="analytics-stat-grid"></div><h3>Appointment statistics</h3><div id="analytics-appointments" class="analytics-stat-grid"></div><h3>Saved measurements</h3><div id="metric-list"></div><button type="button" class="btn-secondary" id="measurements-close">Close</button></section></div>
+
+                <!-- BOTTOM SHEET MODAL FOR WEARABLE CONNECTION -->
+                <!-- TOAST NOTIFICATION FOR WEARABLE STATUS -->
+                <div class="wearable-toast-container" id="wearable-toast-container"></div>
+
+                <!-- Bottom Navigation Bar -->
+                <nav class="ios-tab-bar">
+                  <div class="tab-btn active" data-tab="screen-dashboard">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Home</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-medical-records">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Records</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-medicine-reminder">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Pills</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-user-profile">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span>Profile</span>
+                  </div>
+                </nav>
+                <div class="ios-home-indicator"></div>
+              </div>
+
+              <!-- SCREEN 5: AI SYMPTOM ANALYSIS -->
+              <div class="mobile-screen" id="screen-symptom-analysis">
+                <header class="app-header-container back-btn-layout">
+                  <button class="header-back-action" data-back="screen-dashboard">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Back</span>
+                  </button>
+                  <div class="nav-center-title">AI Symptom Analysis</div>
+                  <div style="width: 50px;"></div>
+                </header>
+
+                <div class="screen-layout scrollable wizard-layout">
+                  <!-- Stepper -->
+                  <div class="stepper-progress-track">
+                    <div class="stepper-progress-fill" id="symptom-step-bar" style="width: 50%;"></div>
+                  </div>
+
+                  <!-- Step 1: Select symptoms -->
+                  <div class="symptom-wizard-step active" id="wizard-symptom-1">
+                    <div class="section-desc-group">
+                      <h2>Select your primary symptoms</h2>
+                      <p>Select symptoms or enter your own description.</p>
+                    </div>
+
+                    <div class="symptom-search-bar">
+                      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                      <input type="text" placeholder="Describe symptoms" id="analysis-search-input">
+                    </div>
+
+                    <div class="symptom-selector-scroll">
+                      <div class="symptom-box-item" data-symptom="Chest tightness">
+                        <span>Chest Tightness / Pressure</span>
+                        <div class="checkbox-indicator"></div>
+                      </div>
+                      <div class="symptom-box-item" data-symptom="Shortness of breath">
+                        <span>Shortness of Breath</span>
+                        <div class="checkbox-indicator"></div>
+                      </div>
+                      <div class="symptom-box-item" data-symptom="Dizziness">
+                        <span>Mild Dizziness</span>
+                        <div class="checkbox-indicator"></div>
+                      </div>
+                      <div class="symptom-box-item" data-symptom="Cough">
+                        <span>Dry Persistent Cough</span>
+                        <div class="checkbox-indicator"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 2: Severity Slider -->
+                  <div class="symptom-wizard-step" id="wizard-symptom-2">
+                    <div class="section-desc-group">
+                      <h2>Severity &amp; Alert Details</h2>
+                      <p>Rate how intense your symptoms feel; this is not a clinical triage score.</p>
+                    </div>
+
+                    <!-- Slide gauge -->
+                    <div class="premium-card severity-card">
+                      <div class="severity-heading-row">
+                        <span class="label">Symptom Intensity</span>
+                        <span class="value" id="severity-gauge-value">Moderate (6/10)</span>
+                      </div>
+                      <input type="range" class="wizard-range-slider" id="wizard-severity-slider" min="1" max="10" value="6">
+                      <div class="slider-marks">
+                        <span>Minor</span>
+                        <span>Acute</span>
+                        <span>Severe</span>
+                      </div>
+                    </div>
+
+                    <div class="clinical-alert-box">
+                      <div class="alert-icon">i</div>
+                      <p>If you believe this is a medical emergency, seek emergency care immediately. Do not wait for the symptom checker.</p>
+                    </div>
+                  <div class="input-field-group"><label for="symptom-duration">Duration</label><input id="symptom-duration" type="text" class="form-input" maxlength="100" placeholder="e.g. 2 days"></div><label class="integration-check"><input type="checkbox" id="symptom-consent"> Allow this symptom text to be processed by the local AI model on this computer (optional).</label><p class="integration-status" id="symptom-status" role="status" aria-live="polite"></p></div>
+
+                  <!-- Actions footer -->
+                  <div class="wizard-action-footer">
+                    <button class="btn-secondary" id="wizard-symptom-back" style="display: none;">Back</button>
+                    <button class="btn-primary w-full" id="wizard-symptom-next">Continue</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCREEN 6: AI RESULTS REPORT -->
+              <div class="mobile-screen" id="screen-symptom-results">
+                <!-- AI Analyzing Loading Overlay -->
+                <header class="app-header-container back-btn-layout">
+                  <button class="header-back-action" data-back="screen-symptom-analysis">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Triage</span>
+                  </button>
+                  <div class="nav-center-title">Symptom guidance</div>
+                  <div style="width: 50px;"></div>
+                </header>
+
+                <div class="screen-layout scrollable results-body"><div class="premium-card integration-form"><h2>Symptom guidance</h2><p class="integration-status" id="symptom-result-mode" role="status" aria-live="polite"></p><p class="integration-prewrap" id="symptom-guidance">No check submitted.</p><p>This is not a diagnosis.</p><button type="button" class="btn-secondary" id="result-find-hospital">Find healthcare facilities</button></div><section class="premium-card integration-form"><h3>Previous symptom checks</h3><div id="symptom-history"></div></section></div>
+              </div>
+
+              <!-- SCREEN 7: HOSPITAL SEARCH -->
+              <div class="mobile-screen" id="screen-hospital-search">
+                <header class="app-header-container back-btn-layout">
+                  <button class="header-back-action" data-back="screen-dashboard">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Home</span>
+                  </button>
+                  <div class="nav-center-title">Find Care Near You</div>
+                  <div style="width: 50px;"></div>
+                </header>
+
+                <div class="screen-layout hospital-search-page"><form class="premium-card integration-form" id="hospital-form"><h3>Find hospitals and clinics</h3><div class="input-field-group"><label for="hosp-search-field">Facility name or type (optional)</label><input id="hosp-search-field" type="text" class="form-input" maxlength="200" placeholder="e.g. clinic"></div>
+                  <button type="button" class="btn-secondary" id="hospital-location">Use my approximate location</button>
+                  <div class="input-field-group"><label for="hospital-lat">Latitude</label><input id="hospital-lat" type="number" class="form-input" min="-90" max="90" step="any" required placeholder="19.08"></div>
+                  <div class="input-field-group"><label for="hospital-lng">Longitude</label><input id="hospital-lng" type="number" class="form-input" min="-180" max="180" step="any" required placeholder="72.88"></div>
+                  <p class="integration-note">Search uses an offline OpenStreetMap snapshot stored on this computer. Enter approximate coordinates manually or use browser location. No coordinates are sent to a map API.</p>
+                  <button class="btn-primary w-full" type="submit">Search nearby facilities</button><p class="integration-status" id="hospital-status" role="status" aria-live="polite"></p></form><div id="hospital-results" class="hospitals-stack"></div><p class="integration-note">Offline dataset: results are limited to the imported geographic area. Approximate straight-line distances, not travel times. Entries may be incomplete or outdated; verify directly. No verified availability or emergency response information. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors (ODbL)</a>.</p></div>
+              </div>
+
+              <!-- SCREEN 8: HOSPITAL DETAIL -->
+              <div class="mobile-screen" id="screen-hospital-detail">
+                <header class="app-header-container back-btn-layout">
+                  <button class="header-back-action" data-back="screen-hospital-search">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Search</span>
+                  </button>
+                  <div class="nav-center-title">Hospital Specs</div>
+                  <div style="width: 50px;"></div>
+                </header>
+
+                <div class="screen-layout scrollable hospital-detail-page"><div class="premium-card integration-form"><h2 id="hospital-detail-name">Select a facility</h2><p id="hospital-detail-address"></p><p id="hospital-detail-phone"></p><a id="hospital-detail-map" class="btn-secondary" target="_blank" rel="noopener noreferrer" hidden>Open location in OpenStreetMap</a><p>Verify facility details directly before planning a visit. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors (ODbL)</a>.</p><button type="button" class="btn-secondary" id="hospital-detail-contact">Call listed number</button></div></div>
+              </div>
+
+              <!-- SCREEN 9: DOCTOR PROFILE -->
+              <div class="mobile-screen" id="screen-doctor-profile">
+                <header class="app-header-container back-btn-layout">
+                  <button class="header-back-action" data-back="screen-hospital-detail">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Hospital</span>
+                  </button>
+                  <div class="nav-center-title">Board Specialist</div>
+                  <div style="width: 50px;"></div>
+                </header>
+
+                <div class="screen-layout scrollable doctor-profile-page"><div class="premium-card integration-form"><h3>Doctor directory</h3><p>Choose a provider account configured by the local application owner. Test accounts are labelled; no external hospital network is connected.</p><div class="input-field-group"><label for="doctor-query">Search local directory</label><input id="doctor-query" type="text" class="form-input" placeholder="Specialization"></div><button type="button" class="btn-secondary" id="doctor-search">Search local directory</button><p class="integration-status" id="doctor-status" role="status" aria-live="polite"></p></div><div id="doctor-list" class="hospitals-stack"></div></div>
+              </div>
+
+              <!-- SCREEN 10: APPOINTMENT BOOKING -->
+              <div class="mobile-screen" id="screen-appointment-booking">
+                <header class="app-header-container back-btn-layout">
+                  <button class="header-back-action" data-back="screen-doctor-profile">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Doctor</span>
+                  </button>
+                  <div class="nav-center-title">Book Priority Consult</div>
+                  <div style="width: 50px;"></div>
+                </header>
+
+                <div class="screen-layout scrollable appointment-booking-page"><form class="premium-card integration-form" id="appointment-form"><h3>Request an appointment</h3><p>Requests remain pending until the assigned HealthAI provider account confirms them. Test accounts do not represent actual clinicians. Your account name, requested time and optional reason are visible to the assigned provider.</p><div class="input-field-group"><label for="appointment-doctor">Provider account</label><select id="appointment-doctor" class="form-input" required></select></div><div class="input-field-group"><label for="appointment-time">Date and time (India time)</label><input id="appointment-time" type="datetime-local" class="form-input" required step="1800"></div><div class="input-field-group"><label for="appointment-reason">Reason</label><input id="appointment-reason" type="text" class="form-input" maxlength="255"></div><button class="btn-primary w-full" type="submit">Submit appointment request</button><p class="integration-status" id="appointment-status" role="status" aria-live="polite"></p></form><section class="premium-card integration-form"><h3>Appointment history</h3><div id="appointment-list"></div></section>
+                <section class="premium-card integration-form" id="provider-panel" hidden><h3>Provider inbox</h3><p id="provider-name"></p><p>Only appointment requests assigned to this provider account are shown.</p><button type="button" class="btn-secondary" id="provider-refresh">Refresh requests</button><p class="integration-status" id="provider-status" role="status" aria-live="polite"></p><div id="provider-list"></div></section></div>
+
+                <!-- SUCCESS OVERLAY (Appears after clicking confirm) -->
+                </div>
+
+              <!-- SCREEN 11: BED BOOKING -->
+              <div class="mobile-screen" id="screen-bed-booking">
+                <header class="app-header-container back-btn-layout">
+                  <button class="header-back-action" data-back="screen-hospital-detail">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Hospital</span>
+                  </button>
+                  <div class="nav-center-title">Pre-Reserve Emergency Bed</div>
+                  <div style="width: 50px;"></div>
+                </header>
+
+                <div class="screen-layout scrollable bed-booking-page"><div class="premium-card integration-form"><h2>Bed reservations unavailable</h2><p>HealthAI has no hospital admissions connection. Contact the hospital directly. No reservation has been made.</p><button type="button" class="btn-secondary" id="bed-find-hospital">Find healthcare facilities</button></div></div>
+              </div>
+
+              <!-- SCREEN 12: EMERGENCY SOS ACTIVATION -->
+              <div class="mobile-screen" id="screen-emergency-sos">
+                <div class="brand-gradient-bg"></div>
+                <div class="screen-layout sos-panel">
+                  <div class="premium-card integration-form">
+                    <h2>Emergency assistance</h2>
+                    <p>If you need emergency help in India, use your phone to call 112 immediately. Do not wait for this app, location access or a message. HealthAI cannot dispatch responders.</p>
+                    <a href="tel:112" class="btn-primary w-full" id="sos-emergency-call">Call 112 (India)</a>
+                    <h3>Saved emergency contact</h3>
+                    <p id="sos-contact">Loading…</p>
+                    <a id="sos-contact-call" class="btn-secondary" hidden>Open contact in dialer</a>
+                    <button type="button" class="btn-secondary" id="sos-edit-contact">Edit saved contact</button>
+                  </div>
+                  <section class="premium-card integration-form">
+                    <h3>Prepare a message</h3>
+                    <div class="input-field-group"><label for="sos-purpose">Message type</label><select class="form-input" id="sos-purpose"><option value="DRILL">Practice — not an emergency</option><option value="PERSONAL_LOG">Request assistance</option></select></div>
+                    <button type="button" class="btn-secondary" id="sos-prepare">Prepare text only</button>
+                    <button type="button" class="btn-secondary" id="record-sos-location">Prepare text with my location</button>
+                    <p class="integration-note">Location is optional. The displayed device location stays in this draft until you choose to copy or share it. Do not share private location information during a demonstration.</p>
+                    <label for="sos-draft">Review message before sharing</label>
+                    <textarea id="sos-draft" class="form-input" rows="6" readonly placeholder="Prepare a message to preview it here."></textarea>
+                    <button type="button" class="btn-primary w-full" id="sos-share" disabled>Open device share options</button>
+                    <button type="button" class="btn-secondary" id="sos-copy" disabled>Copy message</button>
+                    <button type="button" class="btn-secondary" id="sos-clear">Clear draft</button>
+                    <p class="integration-status" id="sos-share-status" role="status" aria-live="polite"></p>
+                    <p>Choose a trusted recipient in your messaging app and confirm sending yourself. Sharing or copying is not proof of delivery.</p>
+                  </section>
+                  <section class="premium-card integration-form">
+                    <h3>Private event log</h3>
+                    <p>Optional account history only. A saved event never sends a message or requests dispatch. The new interface logs no coordinates.</p>
+                    <button type="button" class="btn-secondary" id="record-sos">Save event to my history</button>
+                    <p class="integration-status" id="sos-status" role="status" aria-live="polite"></p>
+                    <div id="sos-history"></div>
+                  </section>
+                  <button type="button" class="btn-secondary" id="sos-home">Back to dashboard</button>
+                </div>
+              </div>
+
+              <!-- SCREEN 13: MEDICAL RECORDS (with startup-grade Dribbble empty state and inject list) -->
+              <div class="mobile-screen" id="screen-medical-records">
+                <header class="app-header-container">
+                  <div class="nav-center-title">Secure Medical Ledger</div>
+                </header>
+
+                <div class="screen-layout scrollable records-page" id="records-view-root">
+                  <div class="integration-actions"><button type="button" class="btn-primary" id="record-add">Upload record</button><button type="button" class="btn-secondary" id="record-refresh">Refresh</button><p class="integration-status" id="records-status" role="status" aria-live="polite"></p></div><form class="premium-card integration-form" id="record-form" hidden=""><h3>Upload medical document</h3><div class="input-field-group"><label for="record-title">Title</label><input id="record-title" type="text" class="form-input" required maxlength="160"></div><div class="input-field-group"><label for="record-category">Category</label><select id="record-category" class="form-input"><option value="LAB">Lab report</option><option value="PRESCRIPTION">Prescription</option><option value="DIAGNOSTIC">Diagnostic report</option><option value="CONSULTATION">Consultation</option><option value="OTHER">Other</option></select></div><div class="input-field-group"><label for="record-file">Document</label><input id="record-file" type="file" class="form-input" required accept=".pdf,.png,.jpg,.jpeg"></div><button type="button" class="btn-secondary" id="record-cancel">Cancel</button><button class="btn-primary w-full" type="submit">Upload record</button><p class="integration-status" id="record-upload-status" role="status" aria-live="polite"></p></form><!-- DRIBBBLE QUALITY EMPTY STATE -->
+                  <div class="clinical-empty-state" id="records-empty-state" hidden="">
+                    <div class="empty-state-illustration">
+                      <svg width="160" height="130" viewbox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="35" y="10" width="90" height="110" rx="16" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="3"></rect>
+                        <line x1="55" y1="40" x2="105" y2="40" stroke="var(--border-color)" stroke-width="3" stroke-linecap="round"></line>
+                        <line x1="55" y1="56" x2="95" y2="56" stroke="var(--border-color)" stroke-width="3" stroke-linecap="round"></line>
+                        <line x1="55" y1="72" x2="85" y2="72" stroke="var(--border-color)" stroke-width="3" stroke-linecap="round"></line>
+                        <circle cx="120" cy="95" r="22" fill="var(--primary-light)" stroke="rgba(37,99,235,0.15)" stroke-width="2"></circle>
+                        <path d="M120 87v16M112 95h16" stroke="var(--primary-color)" stroke-width="3" stroke-linecap="round"></path>
+                      </svg>
+                    </div>
+                    <h3>No Medical Records Uploaded</h3>
+                    <p>Upload a PDF, PNG or JPEG file (maximum 5 MB).</p>
+                    <button class="btn-primary" id="btn-upload-record-mock">Upload a record</button>
+                  </div>
+
+                  <!-- ACTIVE DATA RECORDS LIST (Initially hidden, shown on trigger) -->
+                  <div class="records-data-list-wrapper" id="records-list-wrapper">
+                    <div class="symptom-search-bar" style="margin-top: 0; margin-bottom: 16px;">
+                      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                      <input type="text" placeholder="Search lab results, prescriptions..." id="record-search">
+                    </div>
+                    <div class="records-category-tabs">
+                      <span class="chip-filter active" data-category="" role="button" tabindex="0">All Records</span>
+                      <span class="chip-filter" data-category="LAB" role="button" tabindex="0">Labs</span>
+                      <span class="chip-filter" data-category="PRESCRIPTION" role="button" tabindex="0">Scripts</span>
+                    </div>
+                    <div class="records-stack-list" id="record-list"></div>
+                  </div>
+                </div>
+
+                <!-- Bottom Navigation Bar -->
+                <nav class="ios-tab-bar">
+                  <div class="tab-btn" data-tab="screen-dashboard">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Home</span>
+                  </div>
+                  <div class="tab-btn active" data-tab="screen-medical-records">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Records</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-medicine-reminder">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Pills</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-user-profile">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span>Profile</span>
+                  </div>
+                </nav>
+                <div class="ios-home-indicator"></div>
+              </div>
+
+              <!-- SCREEN 14: MEDICINE REMINDER -->
+              <div class="mobile-screen" id="screen-medicine-reminder">
+                <header class="app-header-container">
+                  <div class="nav-center-title">Pill Reminders</div>
+                  <button class="header-icon-btn" id="btn-add-dosage">
+                    <svg width="18" height="18" fill="none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                  </button>
+                </header>
+
+                <div class="screen-layout scrollable reminders-page"><div class="integration-actions"><button type="button" class="btn-primary" id="medicine-add">Add medicine reminder</button><button type="button" class="btn-secondary" id="medicine-refresh">Refresh</button></div><form class="premium-card integration-form" id="medicine-form" hidden=""><h3>Medicine schedule</h3><div class="input-field-group"><label for="medicine-name">Medicine name</label><input id="medicine-name" type="text" class="form-input" required maxlength="120"></div><div class="input-field-group"><label for="medicine-dosage">Dosage as prescribed</label><input id="medicine-dosage" type="text" class="form-input" required maxlength="120"></div><div class="input-field-group"><label for="medicine-instructions">Instructions</label><input id="medicine-instructions" type="text" class="form-input" maxlength="255"></div><div class="input-field-group"><label for="medicine-start">Start date</label><input id="medicine-start" type="date" class="form-input" required></div><div class="input-field-group"><label for="medicine-end">End date</label><input id="medicine-end" type="date" class="form-input" required></div><div class="input-field-group"><label for="medicine-time">Daily scheduled time (India time)</label><input id="medicine-time" type="time" class="form-input" required></div><label class="integration-check"><input type="checkbox" id="medicine-active" checked> Active</label><button type="button" class="btn-secondary" id="medicine-cancel">Cancel</button><button class="btn-primary w-full" type="submit">Save reminder</button><p class="integration-status" id="medicine-form-status" role="status" aria-live="polite"></p></form><p class="integration-status" id="medicine-status" role="status" aria-live="polite"></p><h3>Scheduled reminders</h3><div id="medicine-list" class="reminders-list-stack"></div><section class="premium-card integration-form"><h3>Dose history</h3><div id="medicine-history"></div><p>In-app reminders only. Push delivery is not configured.</p></section></div>
+
+                <!-- ADD DOSAGE POPUP DIALOG -->
+                <!-- Bottom Navigation Bar -->
+                <nav class="ios-tab-bar">
+                  <div class="tab-btn" data-tab="screen-dashboard">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Home</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-medical-records">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Records</span>
+                  </div>
+                  <div class="tab-btn active" data-tab="screen-medicine-reminder">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Pills</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-user-profile">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span>Profile</span>
+                  </div>
+                </nav>
+                <div class="ios-home-indicator"></div>
+              </div>
+
+              <!-- SCREEN 15: USER PROFILE & INTEGRATIONS -->
+              <div class="mobile-screen" id="screen-user-profile">
+                <header class="app-header-container">
+                  <div class="nav-center-title">Medical Profile</div>
+                </header>
+
+                <div class="screen-layout scrollable profile-page">
+                  
+                  <!-- Emergency Medical Card -->
+                  <div class="premium-card emergency-id-card">
+                    <div class="card-edge-red"></div>
+                    <div class="id-top-bar">
+                      <div>
+                          <h3 id="profile-name"></h3>
+                          <span class="meta-label">Age <span id="profile-age"></span></span>
+                      </div>
+                      <span class="red-glow-badge">Medical ID</span>
+                    </div>
+
+                    <div class="id-vitals-details">
+                      <div class="detail-cell">
+                        <span class="lbl">Blood Group</span>
+                          <span class="val" id="profile-blood-group"></span>
+                      </div>
+                      <div class="detail-cell">
+                        <span class="lbl">Allergies</span>
+                          <span class="val text-alert-red" id="profile-allergies"></span>
+                      </div>
+                      <div class="detail-cell">
+                        <span class="lbl">Conditions</span>
+                          <span class="val" id="profile-conditions"></span>
+                      </div>
+                    </div>
+                  </div>
+                    <div class="premium-card" style="margin-bottom:20px;">
+                        <h3>Contact Information</h3>
+
+                        <div class="detail-cell">
+                            <span class="lbl">Email</span>
+                            <span class="val" id="profile-email"></span>
+                        </div>
+
+                        <div class="detail-cell">
+                            <span class="lbl">Phone</span>
+                            <span class="val" id="profile-phone"></span>
+                        </div>
+                    </div>
+
+                  <!-- Device Sync Status -->
+                  <p class="integration-status" id="profile-status" role="status" aria-live="polite"></p><section class="premium-card integration-form"><h3>Emergency contact</h3><p id="profile-emergency-name">—</p><p id="profile-emergency-phone">—</p><p id="profile-dob">—</p><button type="button" class="btn-primary" id="profile-edit">Edit profile</button><button type="button" class="btn-secondary" id="profile-logout">Sign out</button></section><form class="premium-card integration-form" id="profile-form" hidden=""><h3>Edit medical profile</h3><div class="input-field-group"><label for="edit-name">Name</label><input id="edit-name" type="text" class="form-input" required maxlength="120"></div><div class="input-field-group"><label for="edit-phone">Phone</label><input id="edit-phone" type="tel" class="form-input" required maxlength="30"></div><div class="input-field-group"><label for="edit-age">Age</label><input id="edit-age" type="number" class="form-input" min="0" max="130"></div><div class="input-field-group"><label for="edit-dob">Date of birth</label><input id="edit-dob" type="date" class="form-input"></div><div class="input-field-group"><label for="edit-blood">Blood group</label><input id="edit-blood" type="text" class="form-input" maxlength="10"></div><div class="input-field-group"><label for="edit-allergies">Allergies</label><input id="edit-allergies" type="text" class="form-input" maxlength="255"></div><div class="input-field-group"><label for="edit-conditions">Medical conditions</label><input id="edit-conditions" type="text" class="form-input" maxlength="255"></div><div class="input-field-group"><label for="edit-emergency-name">Emergency contact name</label><input id="edit-emergency-name" type="text" class="form-input" maxlength="120"></div><div class="input-field-group"><label for="edit-emergency-phone">Emergency contact phone</label><input id="edit-emergency-phone" type="tel" class="form-input" maxlength="30"></div><button type="button" class="btn-secondary" id="profile-cancel">Cancel</button><button class="btn-primary w-full" type="submit">Save changes</button><p class="integration-status" id="profile-edit-status" role="status" aria-live="polite"></p></form></div>
+
+                <!-- Bottom Navigation Bar -->
+                <nav class="ios-tab-bar">
+                  <div class="tab-btn" data-tab="screen-dashboard">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Home</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-medical-records">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Records</span>
+                  </div>
+                  <div class="tab-btn" data-tab="screen-medicine-reminder">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Pills</span>
+                  </div>
+                  <div class="tab-btn active" data-tab="screen-user-profile">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span>Profile</span>
+                  </div>
+                </nav>
+                <div class="ios-home-indicator"></div>
+              </div>
+
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

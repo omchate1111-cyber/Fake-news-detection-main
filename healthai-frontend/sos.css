@@ -1,0 +1,38 @@
+/* Scoped Phase 7 layout: retain the existing HealthAI theme. */
+#screen-emergency-sos .sos-panel {
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  max-width: 760px;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 30px);
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 12px;
+  text-align: left;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+#screen-emergency-sos .sos-panel > * { flex-shrink: 0; }
+#screen-emergency-sos .sos-panel .integration-form { margin: 0; width: 100%; box-sizing: border-box; }
+#screen-emergency-sos .sos-panel #sos-draft {
+  box-sizing: border-box;
+  min-height: 145px;
+  height: auto;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  font: inherit;
+  line-height: 1.5;
+}
+#screen-emergency-sos #sos-emergency-call { background: #b42318; color: #fff; }
+#screen-emergency-sos #sos-contact-call[hidden] { display: none !important; }
+#screen-emergency-sos #sos-history .integration-item { margin-top: 10px; }

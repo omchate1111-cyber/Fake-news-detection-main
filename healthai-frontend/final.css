@@ -1,0 +1,12 @@
+/* Phase 8–12 enhancements, scoped to HealthAI's existing visual system. */
+.ble-panel { border: 1px solid var(--border-color); box-shadow: none; }
+.ble-reading { display:flex; gap:8px; align-items:baseline; color:var(--text-main); }
+#ble-value {font-size: 2.6rem; font-weight:700; font-variant-numeric:tabular-nums;}
+.analytics-controls { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:12px; }
+.analytics-chart {border:1px solid var(--border-color);border-radius:14px;padding:10px; min-width:0;}
+#analytics-canvas {display:block;width:100%;height:210px;max-width:100%;}
+.analytics-stat-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;}
+.analytics-stat {border:1px solid var(--border-color);border-radius:12px;padding:12px;min-width:0;}
+.analytics-stat strong {display:block;font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums;}
+.analytics-stat span {display:block;font-size:.78rem;color:var(--text-secondary);margin-top:3px;}
+@media (max-width:450px) {.analytics-controls {grid-template-columns:1fr;}}

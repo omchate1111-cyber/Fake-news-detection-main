@@ -1,0 +1,1202 @@
+{
+  "info": {
+    "name": "HealthAI Complete Local API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Synthetic local tests only. Run one request at a time. Register test provider and patient separately per README; switch login before provider calls. Deletions remove records. No calls, messages, or real hardware are simulated as successful."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "recordId",
+      "value": ""
+    },
+    {
+      "key": "reminderId",
+      "value": ""
+    },
+    {
+      "key": "appointmentId",
+      "value": ""
+    },
+    {
+      "key": "deviceId",
+      "value": ""
+    },
+    {
+      "key": "notificationId",
+      "value": ""
+    },
+    {
+      "key": "today",
+      "value": ""
+    },
+    {
+      "key": "endDate",
+      "value": ""
+    },
+    {
+      "key": "appointmentDate",
+      "value": ""
+    },
+    {
+      "key": "now",
+      "value": ""
+    },
+    {
+      "key": "from",
+      "value": ""
+    },
+    {
+      "key": "to",
+      "value": ""
+    },
+    {
+      "key": "doctorId",
+      "value": ""
+    },
+    {
+      "key": "sosId",
+      "value": ""
+    },
+    {
+      "key": "metricId",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const now = new Date();",
+          "function day(offset) { const d = new Date(now.getTime()+offset*86400000); return d.toISOString().slice(0,10); }",
+          "pm.collectionVariables.set(\"today\", day(0));",
+          "pm.collectionVariables.set(\"endDate\", day(7));",
+          "pm.collectionVariables.set(\"appointmentDate\", day(14));",
+          "pm.collectionVariables.set(\"now\", now.toISOString());",
+          "pm.collectionVariables.set(\"from\", new Date(now.getTime()-30*86400000).toISOString());",
+          "pm.collectionVariables.set(\"to\", new Date(now.getTime()+86400000).toISOString());"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Check backend status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/status",
+            "header": [],
+            "description": "Check backend status",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create account",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create account",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo User\",\n  \"email\": \"demo@example.test\",\n  \"phone\": \"9876543210\",\n  \"password\": \"ExamplePass123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get token",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Get token",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.test\",\n  \"password\": \"ExamplePass123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });",
+                  "if (pm.response.code === 200) pm.collectionVariables.set(\"token\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Client removes token",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout",
+            "header": [],
+            "description": "Client removes token"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get current profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profile",
+            "header": [],
+            "description": "Get current profile"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update supplied values",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/profile",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update supplied values",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 30,\n  \"bloodGroup\": \"O+\",\n  \"allergies\": \"None\",\n  \"conditions\": \"None\",\n  \"emergencyContactName\": \"Test Contact\",\n  \"emergencyContactPhone\": \"0000000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Counts, recent records, appointments, profile, notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dashboard",
+            "header": [],
+            "description": "Counts, recent records, appointments, profile, notifications"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Medical records",
+      "item": [
+        {
+          "name": "List/search/filter records (all records without filters)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/medical-records?q=&category=LAB",
+            "header": [],
+            "description": "List/search/filter records (all records without filters)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload PDF, PNG or JPEG (choose a test file)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/medical-records",
+            "header": [],
+            "description": "Upload PDF, PNG or JPEG (choose a test file)",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Example lab report",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "LAB",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });",
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"recordId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get metadata",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/medical-records/{{recordId}}",
+            "header": [],
+            "description": "Get metadata"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update metadata",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/medical-records/{{recordId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update metadata",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated report\",\n  \"category\": \"LAB\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Download private file",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/medical-records/{{recordId}}/download",
+            "header": [],
+            "description": "Download private file"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete record",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/medical-records/{{recordId}}",
+            "header": [],
+            "description": "Delete record"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Medicine",
+      "item": [
+        {
+          "name": "List reminders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/medicine-reminders",
+            "header": [],
+            "description": "List reminders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create daily reminder (example values, not medical advice)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/medicine-reminders",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create daily reminder (example values, not medical advice)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example medicine\",\n  \"dosage\": \"As prescribed\",\n  \"instructions\": \"Follow clinician instructions\",\n  \"startDate\": \"{{today}}\",\n  \"endDate\": \"{{endDate}}\",\n  \"scheduledTime\": \"09:00:00\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });",
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"reminderId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update reminder",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/medicine-reminders/{{reminderId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update reminder",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example medicine\",\n  \"dosage\": \"As prescribed\",\n  \"startDate\": \"{{today}}\",\n  \"endDate\": \"{{endDate}}\",\n  \"scheduledTime\": \"10:00:00\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Record taken dose",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/medicine-reminders/{{reminderId}}/taken?date={{today}}",
+            "header": [],
+            "description": "Record taken dose"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dose status history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/medicine-reminders/history",
+            "header": [],
+            "description": "Dose status history"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete schedule; retains historical dose log",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/medicine-reminders/{{reminderId}}",
+            "header": [],
+            "description": "Delete schedule; retains historical dose log"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Explicitly report missed dose",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/medicine-reminders/{{reminderId}}/missed?date={{today}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Search local active providers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/doctors?q=general",
+            "header": [],
+            "description": "Search clearly labeled demo providers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const value = pm.response.json()[0]?.id; if (value != null) pm.collectionVariables.set(\"doctorId\", String(value)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create appointment request",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/appointments",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create demo appointment",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": {{doctorId}},\n  \"scheduledAt\": \"{{appointmentDate}}T10:00:00\",\n  \"reason\": \"Demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });",
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"appointmentId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List appointments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/appointments",
+            "header": [],
+            "description": "List appointments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reschedule provider slot",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/appointments/{{appointmentId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Reschedule demo slot",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": {{doctorId}},\n  \"scheduledAt\": \"{{appointmentDate}}T11:00:00\",\n  \"reason\": \"Demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel and free slot",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/appointments/{{appointmentId}}/cancel",
+            "header": [],
+            "description": "Cancel and free slot"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current provider role",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/provider/me",
+            "header": []
+          }
+        },
+        {
+          "name": "Provider inbox (provider login required)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/provider/appointments",
+            "header": []
+          }
+        },
+        {
+          "name": "Confirm request (provider login required)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/provider/appointments/{{appointmentId}}/confirm",
+            "header": []
+          }
+        },
+        {
+          "name": "Decline request (provider login required; use separate pending request)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/provider/appointments/{{appointmentId}}/decline",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Symptoms",
+      "item": [
+        {
+          "name": "Get informational guidance",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/symptoms/check",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Get informational guidance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"symptoms\": \"Example symptom\",\n  \"duration\": \"1 day\",\n  \"severity\": \"MILD\",\n  \"consentToExternalProcessing\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get symptom check history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/symptoms/history",
+            "header": [],
+            "description": "Get symptom check history"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hospitals",
+      "item": [
+        {
+          "name": "Offline OSM facility search",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/hospitals/search?q=&lat=19.08&lng=72.88",
+            "header": [],
+            "description": "Live search requires Places API key"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Live results or explicit provider error\", () => pm.expect(pm.response.code).to.be.oneOf([200,502,503]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Emergency",
+      "item": [
+        {
+          "name": "Get saved emergency contact",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/emergency/contact",
+            "header": [],
+            "description": "Get saved emergency contact"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Record event only; no message sent",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/emergency/sos",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Record event only; no message sent",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"purpose\": \"DRILL\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const value = pm.response.json().id; if (value != null) pm.collectionVariables.set(\"sosId\", String(value)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Private recorded event history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/emergency/history",
+            "header": [],
+            "description": "Private recorded event history"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete drill record",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/emergency/history/{{sosId}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wearables",
+      "item": [
+        {
+          "name": "List registered device metadata",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wearables",
+            "header": [],
+            "description": "List registered device metadata"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register metadata, not connect hardware",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/wearables",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Register metadata, not connect hardware",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example device\",\n  \"provider\": \"Manual\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });",
+                  "if (pm.response.code < 300) pm.collectionVariables.set(\"deviceId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add manual measurement",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/wearables/metrics",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Add manual measurement",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metricType\": \"STEPS\",\n  \"metricValue\": 1024,\n  \"measuredAt\": \"{{now}}\",\n  \"source\": \"MANUAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const value = pm.response.json().id; if (value != null) pm.collectionVariables.set(\"metricId\", String(value)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Measurement history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wearables/metrics?from={{from}}&to={{to}}",
+            "header": [],
+            "description": "Measurement history"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove registered metadata",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/wearables/{{deviceId}}",
+            "header": [],
+            "description": "Remove registered metadata"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete measurement",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/wearables/metrics/{{metricId}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Actual measurements, adherence and appointments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/analytics?from={{from}}&to={{to}}",
+            "header": [],
+            "description": "Actual measurements, adherence and appointments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications",
+            "header": [],
+            "description": "List notifications"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });",
+                  "if (pm.response.code === 200 && pm.response.json().length) pm.collectionVariables.set(\"notificationId\", String(pm.response.json()[0].id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark one notification as read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/notifications/{{notificationId}}/read",
+            "header": [],
+            "description": "Mark one notification as read"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark all as read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/notifications/read-all",
+            "header": [],
+            "description": "Mark all as read"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Successful response\", function () { pm.expect(pm.response.code).to.be.oneOf([200,201,204]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
